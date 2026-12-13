@@ -31,6 +31,8 @@ jobs:
           mkdir public
           unzip READ_FASTER_PWA_2_36.zip -d extracted
           cp -R extracted/READ_FASTER_PWA_2_36/. public/
+          mkdir -p public/pruebas-2.39
+          cp -R pruebas-2.39/. public/pruebas-2.39/
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
