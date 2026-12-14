@@ -28,11 +28,26 @@ jobs:
 
       - name: Prepare PWA files
         run: |
-          mkdir public
-          unzip READ_FASTER_PWA_2_36.zip -d extracted
-          cp -R extracted/READ_FASTER_PWA_2_36/. public/
-          mkdir -p public/pruebas-2.39
-          cp -R pruebas-2.39/. public/pruebas-2.39/
+          mkdir -p public extracted
+
+          ZIP_FILE=$(ls READ_FASTER_PWA_*.zip | sort -V | tail -n 1)
+          echo "Publishing: $ZIP_FILE"
+
+          unzip "$ZIP_FILE" -d extracted
+
+          APP_DIR=$(find extracted -type f -name index.html -print -quit | xargs -r dirname)
+
+          if [ -z "$APP_DIR" ]; then
+            echo "Error: index.html not found"
+            exit 1
+          fi
+
+          cp -R "$APP_DIR"/. public/
+
+          if [ -d pruebas-2.39 ]; then
+            mkdir -p public/pruebas-2.39
+            cp -R pruebas-2.39/. public/pruebas-2.39/
+          fi
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
